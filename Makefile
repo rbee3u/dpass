@@ -5,10 +5,10 @@ MODULE := $(shell go list -m)
 all: format build test lint
 
 deps:
-	go install golang.org/x/tools/cmd/goimports@v0.48.0
-	go install mvdan.cc/gofumpt@v0.11.0
-	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2
-	go install github.com/goreleaser/goreleaser/v2@v2.17.1
+	go install golang.org/x/tools/cmd/goimports@v0.54.0
+	go install mvdan.cc/gofumpt@v0.12.0
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+	go install github.com/goreleaser/goreleaser/v2@v2.20.5
 
 style:
 	@files="$$(goimports -local $(MODULE) -l .)"; \
@@ -23,7 +23,7 @@ format:
 	goimports -local $(MODULE) -l -w . && gofumpt -l -w .
 
 build:
-	mkdir -p ./bin && go build -o ./bin/dpass $(MODULE)
+	mkdir -p ./dist && go build -o ./dist/dpass $(MODULE)
 
 test:
 	go test -count 1 ./...
